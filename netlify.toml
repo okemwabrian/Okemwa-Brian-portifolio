@@ -2,3 +2,32 @@
   command = "npm run build"
   publish = "dist/my-portfolio/browser"
   environment = { NODE_VERSION = "20" }
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/admin/"
+  to = "/admin/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/:splat"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/"
+  to = "/home"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/index.csr.html"
+  status = 200
+  force = false
