@@ -1,0 +1,209 @@
+{
+  "projects": [
+    {
+      "slug": "omnifreight-erp",
+      "title": "OmniFreight ERP",
+      "category": "Full-Stack",
+      "badge": "Django · PostgreSQL · HTMX",
+      "summary": "Multi-tenant logistics ERP orchestrating real-time cargo consignments, fleet dispatching, checkpoint telemetry, and automated double-entry accounting across the Mombasa–Nairobi transport corridor.",
+      "techStack": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "HTMX",
+        "Tailwind CSS",
+        "Docker",
+        "Custom RBAC"
+      ],
+      "highlights": [
+        "Multi-tenant sandboxed portals for Clients, Drivers, Dispatchers, and System Administrators with OF-XXXXXX account IDs.",
+        "Deterministic shipment lifecycle (Pending Review → Confirmed → Assigned → In-Transit → Delivered) with strict role transitions.",
+        "Automated double-entry general ledger generating pro-forma and final invoices with balanced AR / Freight Revenue entries.",
+        "Live HTMX telemetry, generated bills of lading/waybills, and append-only audit trails."
+      ],
+      "githubUrl": "https://github.com/okemwabrian/OminiFreiegt_erp.git",
+      "secondaryUrl": "",
+      "secondaryLabel": "",
+      "liveUrl": "",
+      "featured": false,
+      "screenshots": [
+        {
+          "src": "/projects/erp_landingpage.webp",
+          "caption": "Public landing page and live consignment tracking"
+        },
+        {
+          "src": "/projects/operation_hub_erp.webp",
+          "caption": "Fleet operations hub, tariff assignment, and vehicle allocation"
+        },
+        {
+          "src": "/projects/userDirectory.webp",
+          "caption": "User directory and role management"
+        },
+        {
+          "src": "/projects/erpAudit.webp",
+          "caption": "Enterprise audit feed and activity filters"
+        }
+      ]
+    },
+    {
+      "slug": "eventpulse",
+      "title": "EventPulse",
+      "category": "Backend & Systems",
+      "badge": "Java 21 · Spring Boot 4.2 · Redis · RabbitMQ",
+      "summary": "High-concurrency event ticketing and seat-hold engine engineered to prevent double-booking race conditions under spike traffic using multi-layer caching, atomic distributed locks, optimistic DB locking, and post-commit async messaging.",
+      "techStack": [
+        "Java 21",
+        "Spring Boot 4.2",
+        "Spring Security 7",
+        "PostgreSQL 18",
+        "Flyway",
+        "Redis 7",
+        "RabbitMQ 3.13",
+        "Caffeine",
+        "Testcontainers",
+        "React / TypeScript"
+      ],
+      "highlights": [
+        "3-Layer Concurrency Defense: Idempotency-Key deduplication, atomic Redis SET NX EX 600 seat locks with partial-lock rollback, and PostgreSQL @Version optimistic locking returning 409 Conflict.",
+        "Post-commit async messaging via RabbitMQ topic exchange (booking.confirmed), eliminating ghost QR tickets on rollbacks.",
+        "Zero N+1 queries with open-in-view=false and @EntityGraph single-JOIN fetches, plus a 60s @Scheduled hold sweeper.",
+        "Verified with multi-threaded CountDownLatch race tests in Testcontainers (PostgreSQL, Redis, RabbitMQ) and GitHub Actions CI."
+      ],
+      "githubUrl": "https://github.com/okemwabrian/ticketing-engine",
+      "secondaryUrl": "",
+      "secondaryLabel": "",
+      "liveUrl": "",
+      "featured": true,
+      "screenshots": [
+        {
+          "src": "/projects/eventpulse/01-events.svg",
+          "caption": "Event discovery and cached seat availability"
+        },
+        {
+          "src": "/projects/eventpulse/02-seat-hold.svg",
+          "caption": "Seat selection with atomic Redis 600s distributed hold"
+        },
+        {
+          "src": "/projects/eventpulse/03-checkout.svg",
+          "caption": "Idempotent checkout and conflict-safe confirmation"
+        },
+        {
+          "src": "/projects/eventpulse/04-ticket-qr.svg",
+          "caption": "Post-commit QR ticket issued via RabbitMQ consumer"
+        }
+      ]
+    },
+    {
+      "slug": "sokochap",
+      "title": "SokoChap",
+      "category": "Full-Stack",
+      "badge": "Java 21 · Spring Boot · WebSocket STOMP · React",
+      "summary": "Full-stack e-commerce REST API, atomic order engine, and real-time WebSocket STOMP support platform with hierarchical product catalogues, JWT revocation, and live customer notifications.",
+      "techStack": [
+        "Java 21",
+        "Spring Boot 4.1",
+        "Spring Security",
+        "PostgreSQL",
+        "WebSocket / STOMP",
+        "Docker",
+        "Swagger / OpenAPI",
+        "JUnit 5 / MockMvc",
+        "React"
+      ],
+      "highlights": [
+        "Atomic @Transactional checkout validates and deducts stock, persists order-item price snapshots, clears carts, and triggers notifications.",
+        "Authenticated /ws STOMP connections with private /user/queue/chat, /user/queue/notifications, and agent-restricted /topic/support feeds.",
+        "Role-based accounts (CUSTOMER, SUPPORT, ADMIN) with logout JWT revocation (revoked_tokens), soft deletes, and WhatsApp order/support links.",
+        "Automated unit and MockMvc integration tests covering shipping math, auth/RBAC, stock limits, and register-to-checkout flows."
+      ],
+      "githubUrl": "https://github.com/okemwabrian/e-Commerce_shop",
+      "secondaryUrl": "https://github.com/okemwabrian/shop-frontend",
+      "secondaryLabel": "Frontend Code",
+      "liveUrl": "",
+      "featured": true,
+      "screenshots": [
+        {
+          "src": "/projects/sokochap/01-catalog.svg",
+          "caption": "Hierarchical product catalog and category filtering"
+        },
+        {
+          "src": "/projects/sokochap/02-checkout.svg",
+          "caption": "Atomic checkout transaction and price snapshot summary"
+        },
+        {
+          "src": "/projects/sokochap/03-support-chat.svg",
+          "caption": "Real-time STOMP support chat and live notifications"
+        },
+        {
+          "src": "/projects/sokochap/04-admin.svg",
+          "caption": "RBAC order management and Swagger/OpenAPI endpoints"
+        }
+      ]
+    },
+    {
+      "slug": "corepoint-pos",
+      "title": "CorePoint POS",
+      "category": "Full-Stack",
+      "badge": "Django · Bootstrap 5 · Atomic Sales",
+      "summary": "Role-protected retail operations platform connecting product inventory, customer records, and point-of-sale checkout with atomic sale transactions and financial reporting.",
+      "techStack": [
+        "Python",
+        "Django",
+        "REST APIs",
+        "Bootstrap 5",
+        "SQLite / PostgreSQL"
+      ],
+      "highlights": [
+        "Product catalog management with stock level monitoring and restocking workflows.",
+        "Fast POS terminal supporting category filtering, payment types, customer selection, and discounts.",
+        "Atomic sale transactions keeping checkout and stock deductions consistent.",
+        "Operations dashboard and exportable financial reports tracking revenue, expenses, and profit."
+      ],
+      "githubUrl": "https://github.com/okemwabrian/pos-backend-api.git",
+      "secondaryUrl": "",
+      "secondaryLabel": "",
+      "liveUrl": "",
+      "featured": false,
+      "screenshots": [
+        {
+          "src": "/pos_dashbord.png",
+          "caption": "Operations dashboard, daily totals, and activity calendar"
+        },
+        {
+          "src": "/pos_Terminal.png",
+          "caption": "Point-of-sale terminal, cart, and checkout controls"
+        },
+        {
+          "src": "/pos_inventory_management.png",
+          "caption": "Product catalog, stock levels, and restocking"
+        },
+        {
+          "src": "/pos_report.png",
+          "caption": "Sales reports, financial summaries, and export controls"
+        }
+      ]
+    },
+    {
+      "slug": "kazi-connect",
+      "title": "Kazi Connect",
+      "category": "Mobile",
+      "badge": "Flutter · Dart · Firebase",
+      "summary": "Cross-platform mobile application bridging domestic workers and employers, featuring a secure Firebase backend and role-based routing.",
+      "techStack": [
+        "Flutter",
+        "Dart",
+        "Firebase"
+      ],
+      "highlights": [
+        "Role-based onboarding and routing for domestic workers and employers.",
+        "Real-time Firebase authentication and cloud data synchronization."
+      ],
+      "githubUrl": "https://github.com/okemwabrian/Kazi_connect.git",
+      "secondaryUrl": "",
+      "secondaryLabel": "",
+      "liveUrl": "",
+      "featured": false,
+      "screenshots": []
+    }
+  ]
+}

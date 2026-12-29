@@ -1,20 +1,40 @@
-<nav class="navbar">
-  <a class="brand" routerLink="/home" aria-label="Okemwa Brian, Software Engineer, home">
-    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="OB monogram">
-      <path d="M24 2 44 13.5v21L24 46 4 34.5v-21L24 2Z" fill="none" stroke="currentColor" stroke-width="1.4" />
-      <text x="24" y="29" text-anchor="middle">OB</text>
-    </svg>
-    <span><strong>Okemwa Brian</strong><small>Software Engineer</small></span>
-  </a>
-  <ul class="nav-links nav">
-    <li class="nav-item"><a routerLink="/home" routerLinkActive="active" class="nav-link"><i class="bi bi-house-door-fill"></i> Home</a></li>
-    <li class="nav-item"><a routerLink="/about" routerLinkActive="active" class="nav-link"><i class="bi bi-person-badge-fill"></i> About</a></li>
-    <li class="nav-item"><a routerLink="/projects" routerLinkActive="active" class="nav-link"><i class="bi bi-kanban-fill"></i> Projects</a></li>
-    <li class="nav-item"><a routerLink="/contact" routerLinkActive="active" class="nav-link"><i class="bi bi-envelope-fill"></i> Contact</a></li>
-  </ul>
-</nav>
+<header class="site-header">
+  <nav class="navbar" aria-label="Primary navigation">
+    <a class="brand" routerLink="/home" (click)="closeMenu()" aria-label="Okemwa Brian home">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">OKEMWA BRIAN</span>
+    </a>
 
-<canvas #backgroundCanvas class="background-canvas" aria-hidden="true"></canvas>
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-nav"
+      aria-label="Toggle navigation menu"
+    >
+      @if (menuOpen()) {
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      }
+    </button>
+
+    <ul id="primary-nav" class="nav-links" [class.open]="menuOpen()">
+      <li><a routerLink="/home" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Home</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" (click)="closeMenu()" class="nav-link">About</a></li>
+      <li><a routerLink="/projects" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Projects</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
 <main class="content">
   <router-outlet></router-outlet>

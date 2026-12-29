@@ -1,33 +1,54 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --primary: #0F172A;
+  --primary-hover: #1E293B;
+  --ink: #0F172A;
+  --muted: #334155;
+  --accent: #B45309;
+  --badge-bg: #FFFBEB;
+  --badge-text: #92400E;
+  --badge-border: #FDE68A;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   margin: 0;
   padding: 0;
-  height: 100%;
-  font-family: 'Avenir Next', 'Trebuchet MS', sans-serif;
-  min-height: 100vh;
+  font-family: 'Inter', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: #FFFAD3;
-  color: #292821;
+  background: var(--bg);
+  color: var(--muted);
+  line-height: 1.65;
 }
 
-app-root,
-app-root main,
-app-root > div {
-  background: transparent !important;
+img {
+  max-width: 100%;
+  display: block;
 }
 
-:root {
-  --base: #FFFAD3;
-  --accent: #FFDBB0;
-  --ink: #292821;
-  --muted: #625f54;
-  --line: rgba(41, 40, 33, 0.16);
-  --surface: rgba(255, 219, 176, 0.52);
+a {
+  color: inherit;
 }
 
-* {
-  box-sizing: border-box;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

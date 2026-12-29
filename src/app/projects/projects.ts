@@ -1,50 +1,102 @@
-import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
-import {
-  FLAGSHIP_PROJECTS,
-  ProjectScreenshot,
-  STANDARD_PROJECTS,
-} from '../data/projects.data';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Project, ProjectCategory, ProjectScreenshot, ProjectService } from '../services/project.service';
+
+export type FilterCategory = 'All' | ProjectCategory;
+
+interface LightboxState {
+  projectTitle: string;
+  screenshots: ProjectScreenshot[];
+  index: number;
+}
 
 @Component({
   selector: 'app-projects',
-  imports: [NgOptimizedImage],
+  imports: [],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Projects {
-  readonly flagshipProjects = FLAGSHIP_PROJECTS;
-  readonly standardProjects = STANDARD_PROJECTS;
-
-  readonly activeScreenshot = signal<ProjectScreenshot | null>(null);
-  readonly unavailableScreenshots = signal<ReadonlySet<string>>(new Set());
+  private readonly projectService = inject(ProjectService);
   private readonly screenshotDialog = viewChild<ElementRef<HTMLDialogElement>>('screenshotDialog');
 
-  openScreenshot(screenshot: ProjectScreenshot): void {
-    this.activeScreenshot.set(screenshot);
+  readonly categories: FilterCategory[] = ['All', 'Backend & Systems', 'Full-Stack', 'Mobile'];
+  readonly selectedCategory = signal<FilterCategory>('All');
+  readonly projects = toSignal(this.projectService.getProjects(), { initialValue: [] });
+
+  readonly filteredProjects = computed(() => {
+    const category = this.selectedCategory();
+    const all = this.projects();
+    return category === 'All' ? all : all.filter((project) => project.category === category);
+  });
+
+  readonly lightbox = signal<LightboxState | null>(null);
+  readonly unavailableImages = signal<ReadonlySet<string>>(new Set());
+
+  readonly activeScreenshot = computed(() => {
+    const state = this.lightbox();
+    if (!state || state.screenshots.length === 0) {
+      return null;
+    }
+    return state.screenshots[state.index] ?? null;
+  });
+
+  setCategory(category: FilterCategory): void {
+    this.selectedCategory.set(category);
+  }
+
+  openLightbox(project: Project, index: number): void {
+    if (!project.screenshots.length) {
+      return;
+    }
+    this.lightbox.set({
+      projectTitle: project.title,
+      screenshots: project.screenshots,
+      index,
+    });
     this.screenshotDialog()?.nativeElement.showModal();
   }
 
-  closeScreenshot(): void {
+  prevScreenshot(): void {
+    this.lightbox.update((state) => {
+      if (!state || state.screenshots.length < 2) {
+        return state;
+      }
+      const index = (state.index - 1 + state.screenshots.length) % state.screenshots.length;
+      return { ...state, index };
+    });
+  }
+
+  nextScreenshot(): void {
+    this.lightbox.update((state) => {
+      if (!state || state.screenshots.length < 2) {
+        return state;
+      }
+      const index = (state.index + 1) % state.screenshots.length;
+      return { ...state, index };
+    });
+  }
+
+  closeLightbox(): void {
     const dialog = this.screenshotDialog()?.nativeElement;
     if (dialog?.open) {
       dialog.close();
     }
-    this.activeScreenshot.set(null);
+    this.lightbox.set(null);
   }
 
-  closeScreenshotOnBackdrop(event: MouseEvent): void {
+  closeOnBackdrop(event: MouseEvent): void {
     if (event.target === this.screenshotDialog()?.nativeElement) {
-      this.closeScreenshot();
+      this.closeLightbox();
     }
   }
 
-  onScreenshotDialogClose(): void {
-    this.activeScreenshot.set(null);
+  onDialogClose(): void {
+    this.lightbox.set(null);
   }
 
-  markScreenshotUnavailable(src: string): void {
-    this.unavailableScreenshots.update((unavailable) => new Set(unavailable).add(src));
+  markImageUnavailable(src: string): void {
+    this.unavailableImages.update((prev) => new Set(prev).add(src));
   }
 }

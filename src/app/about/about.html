@@ -1,113 +1,157 @@
-<div class="about-container">
-  <div class="about-header">
-    <span class="about-label">About Me</span>
-    <h2>Building elegant backends and polished full-stack experiences.</h2>
-    <p class="about-intro">I am a final-year B.Sc. Mathematics &amp; Computer Science student at Kenyatta University, Nairobi (expected graduation: December 2027).</p>
-  </div>
+<section class="about-page" aria-labelledby="about-title">
+  <header class="page-header">
+    <p class="section-kicker">About</p>
+    <h1 id="about-title">Backend engineering grounded in mathematical rigor.</h1>
+    <p class="page-lead">
+      B.Sc. Mathematics &amp; Computer Science, Kenyatta University, Nairobi (Expected Graduation: December 2027) — open to 2027 industrial attachment and backend software engineering opportunities.
+    </p>
+  </header>
 
-  <div class="about-content">
-    <div class="bio-card">
+  <div class="intro-grid">
+    <article class="card bio-card">
+      <h2>Engineering Focus</h2>
       <p>
-        My core focus is on backend engineering and full-stack development, where I build robust, scalable systems. My background in Mathematics fuels my analytical approach to backend engineering and system design. I leverage mathematical concepts to write optimized, reliable code, focusing on building scalable systems over flashy clutter.
+        I design and build fault-tolerant backend systems, concurrent REST APIs, and transactional web platforms. My background in Mathematics shapes how I reason about concurrency control, data modeling, and system reliability.
       </p>
       <p>
-        I am also actively expanding my expertise into Machine Learning and applying mathematical concepts like Linear Algebra to real-world software challenges.
+        Whether implementing distributed Redis seat locks and post-commit RabbitMQ workflows in Java &amp; Spring Boot, or multi-tenant state machines and double-entry ledgers in Python &amp; Django, I optimize for correctness under real load.
       </p>
-      <p>
-        I am currently seeking 2027 industrial attachment and software engineering internship opportunities to bring my technical skills and problem-solving mindset to a dynamic engineering team.
+      <p class="bio-highlight">
+        Currently open to <strong>2027 industrial attachment and backend software engineering opportunities</strong> where I can contribute to production services and distributed systems.
       </p>
-    </div>
+    </article>
 
-    <aside class="skills-card">
-      <div class="skills-header">
-        <h3>Core Technologies</h3>
-        <p>Tools and frameworks I use to deliver reliable, high-performance applications.</p>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-tag">Python</div>
-        <div class="skill-tag">Java</div>
-        <div class="skill-tag">TypeScript</div>
-        <div class="skill-tag">Django</div>
-        <div class="skill-tag">Spring Boot</div>
-        <div class="skill-tag">Angular</div>
-        <div class="skill-tag">React</div>
-        <div class="skill-tag">PostgreSQL</div>
-        <div class="skill-tag">Redis</div>
-        <div class="skill-tag">RabbitMQ</div>
-        <div class="skill-tag">Docker</div>
-        <div class="skill-tag">System Design</div>
+    <aside class="card core-card">
+      <h2>Core Stack</h2>
+      <p class="card-sub">Primary technologies for production backend services.</p>
+      <div class="chip-group">
+        <span class="chip chip-amber">Java 21</span>
+        <span class="chip chip-amber">Spring Boot</span>
+        <span class="chip chip-amber">Python</span>
+        <span class="chip chip-amber">Django</span>
+        <span class="chip chip-amber">PostgreSQL</span>
+        <span class="chip chip-amber">Redis</span>
+        <span class="chip chip-amber">RabbitMQ</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Angular</span>
+        <span class="chip">React</span>
+        <span class="chip">Docker</span>
+        <span class="chip">System Design</span>
       </div>
     </aside>
   </div>
-</div>
 
-<div class="skills-section">
-  <h3>Technical Expertise</h3>
-
-  <div class="skill-category">
-    <h4>Languages &amp; Frameworks</h4>
-    <div class="skills-grid">
-      <div class="skill-tag">Python</div>
-      <div class="skill-tag">Java</div>
-      <div class="skill-tag">TypeScript</div>
-      <div class="skill-tag">Django</div>
-      <div class="skill-tag">Spring Boot</div>
-      <div class="skill-tag">Angular</div>
-      <div class="skill-tag">React</div>
-      <div class="skill-tag">Flutter</div>
+  <section class="skills-section" aria-labelledby="skills-title">
+    <div class="section-header">
+      <p class="section-kicker">Technical Capabilities</p>
+      <h2 id="skills-title">Skills &amp; Architecture</h2>
     </div>
-  </div>
 
-  <div class="skill-category">
-    <h4>Databases, Messaging &amp; Infrastructure</h4>
-    <div class="skills-grid">
-      <div class="skill-tag">PostgreSQL</div>
-      <div class="skill-tag">MySQL</div>
-      <div class="skill-tag">SQLite</div>
-      <div class="skill-tag">Redis</div>
-      <div class="skill-tag">RabbitMQ</div>
-      <div class="skill-tag">Flyway</div>
-      <div class="skill-tag">Docker</div>
-      <div class="skill-tag">Docker Compose</div>
-      <div class="skill-tag">Linux</div>
-      <div class="skill-tag">Git</div>
+    <div class="skills-groups">
+      <article class="card skill-group-card">
+        <h3>Languages</h3>
+        <div class="chip-group">
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">SQL</span>
+        </div>
+      </article>
+
+      <article class="card skill-group-card">
+        <h3>Frameworks</h3>
+        <div class="chip-group">
+          <span class="chip">Spring Boot</span>
+          <span class="chip">Django</span>
+          <span class="chip">Angular</span>
+          <span class="chip">React</span>
+          <span class="chip">Flutter</span>
+        </div>
+      </article>
+
+      <article class="card skill-group-card">
+        <h3>Data &amp; Messaging</h3>
+        <div class="chip-group">
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">Redis</span>
+          <span class="chip">RabbitMQ</span>
+          <span class="chip">Caffeine</span>
+          <span class="chip">Flyway</span>
+        </div>
+      </article>
+
+      <article class="card skill-group-card">
+        <h3>Tooling &amp; Architecture</h3>
+        <div class="chip-group">
+          <span class="chip">Docker</span>
+          <span class="chip">Docker Compose</span>
+          <span class="chip">Git</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Testcontainers</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">WebSocket / STOMP</span>
+          <span class="chip">System Design</span>
+        </div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <div class="skill-category">
-    <h4>Architecture, APIs &amp; Testing</h4>
-    <div class="skills-grid">
-      <div class="skill-tag">System Design</div>
-      <div class="skill-tag">REST APIs</div>
-      <div class="skill-tag">WebSocket / STOMP</div>
-      <div class="skill-tag">Testcontainers</div>
-      <div class="skill-tag">Machine Learning</div>
-      <div class="skill-tag">Linear Algebra</div>
+  <section class="credentials-section" aria-labelledby="credentials-title">
+    <div class="section-header">
+      <p class="section-kicker">Credentials</p>
+      <h2 id="credentials-title">Certifications &amp; Community Engagement</h2>
     </div>
-  </div>
-</div>
 
-<section class="credentials-section" aria-labelledby="credentials-title">
-  <div class="credentials-heading">
-    <p class="section-kicker">Credentials</p>
-    <h3 id="credentials-title">Certifications</h3>
-  </div>
-  <div class="credentials-grid">
-    <section class="credential-group" aria-labelledby="certifications-title">
-      <h4 id="certifications-title">Certifications</h4>
-      <ul>
-        <li><strong>Full Stack Software Development (Distinction)</strong><span>Ujuzi Fursa Africa</span></li>
-        <li><strong>IT Specialist: Software Development</strong><span>Certiport / Pearson VUE</span></li>
-        <li><strong>Software Development (16-week program)</strong><span>PLP Academy (Power Learn Project)</span></li>
-        <li><strong>Crash Course on Python</strong><span>Coursera / Google</span></li>
-        <li><strong>AI Career Essentials</strong><span>ALX Kenya</span></li>
-        <li><strong>Virtual Assistant Certificate</strong><span>ALX Kenya</span></li>
-      </ul>
-    </section>
-  </div>
+    <div class="cert-grid">
+      <article class="card cert-card">
+        <h3>Certifications</h3>
+        <ul class="cert-list">
+          <li>
+            <strong>Full Stack Software Development (Distinction)</strong>
+            <span>Ujuzi Fursa Africa</span>
+          </li>
+          <li>
+            <strong>IT Specialist: Software Development</strong>
+            <span>Certiport / Pearson VUE</span>
+          </li>
+          <li>
+            <strong>Software Development (16-week program)</strong>
+            <span>PLP Academy (Power Learn Project)</span>
+          </li>
+          <li>
+            <strong>Crash Course on Python</strong>
+            <span>Coursera / Google</span>
+          </li>
+          <li>
+            <strong>AI Career Essentials</strong>
+            <span>ALX Kenya</span>
+          </li>
+          <li>
+            <strong>Virtual Assistant Certificate</strong>
+            <span>ALX Kenya</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card cert-card">
+        <h3>Community &amp; Engagement</h3>
+        <ul class="cert-list">
+          <li>
+            <strong>Safaricom Engineering Summit</strong>
+            <span>Decode 2026</span>
+          </li>
+          <li>
+            <strong>MeTTa Training &amp; Hackathon</strong>
+            <span>Blockchain Centre Nairobi</span>
+          </li>
+          <li>
+            <strong>Data Analysis Training</strong>
+            <span>American Corner Mtaani</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
 </section>
-
-<blockquote class="quote-divider" aria-label="Quote by Edsger W. Dijkstra">
-  <p>“Simplicity is prerequisite for reliability.”</p>
-  <cite>Edsger W. Dijkstra</cite>
-</blockquote>
