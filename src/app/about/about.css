@@ -145,9 +145,16 @@
 .about-label { background: var(--accent); color: var(--ink); border-radius: 2px; }
 .about-container h2 { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; }
 .about-intro,
-.bio-card p,
 .skills-header p,
 .skill-category h4 { color: var(--muted); }
+.bio-card p {
+  color: var(--ink);
+  font-size: 1.13rem;
+  line-height: 1.85;
+}
+.bio-card p:last-child {
+  margin-bottom: 0;
+}
 .bio-card,
 .skills-card { background: rgba(255, 219, 176, 0.42); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: none; }
 .skills-header h3 { color: var(--ink); }
@@ -164,7 +171,7 @@
 .credentials-heading { margin-bottom: 1.5rem; }
 .section-kicker { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .credentials-heading h3 { margin: 0; color: var(--ink); font-size: clamp(1.7rem, 3vw, 2.25rem); line-height: 1.2; }
-.credentials-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 1.25rem; }
+.credentials-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
 .credential-group { padding: 1.5rem; border: 1px solid var(--line); border-radius: 4px; background: rgba(255, 219, 176, 0.38); }
 .credential-group h4 { margin: 0 0 1rem; color: var(--ink); font-size: 1.1rem; }
 .credential-group ul { list-style: none; display: grid; gap: 0.85rem; margin: 0; padding: 0; }

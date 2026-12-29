@@ -23,12 +23,33 @@ describe('Projects', () => {
   it('renders the OmniFreight gallery and project actions', () => {
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelectorAll('.screenshot-item')).toHaveLength(8);
+    expect(fixture.nativeElement.querySelectorAll('.screenshot-item')).toHaveLength(16);
     expect(fixture.nativeElement.textContent).toContain('Fleet operations hub');
     expect(fixture.nativeElement.querySelector('.action-primary')?.getAttribute('href'))
       .toBe('https://github.com/okemwabrian/OminiFreiegt_erp.git');
     expect(fixture.nativeElement.querySelector('.action-secondary')?.getAttribute('href'))
       .toBe('#omnifreight-architecture');
+  });
+
+  it('renders EventPulse and SokoChap flagship case studies above Kazi Connect', () => {
+    fixture.detectChanges();
+    const projectText = fixture.nativeElement.textContent as string;
+    const eventPulseCard = fixture.nativeElement.querySelector('.eventpulse-card') as HTMLElement;
+    const sokoChapCard = fixture.nativeElement.querySelector('.sokochap-card') as HTMLElement;
+
+    expect(eventPulseCard).toBeTruthy();
+    expect(eventPulseCard.textContent).toContain('3-Layer Concurrency Defense');
+    expect(eventPulseCard.querySelector('.action-primary')?.getAttribute('href'))
+      .toBe('https://github.com/okemwabrian/ticketing-engine');
+
+    expect(sokoChapCard).toBeTruthy();
+    expect(sokoChapCard.textContent).toContain('Real-Time STOMP Chat & Notifications');
+    expect(sokoChapCard.querySelector('.action-primary')?.getAttribute('href'))
+      .toBe('https://github.com/okemwabrian/e-Commerce_shop');
+    expect(sokoChapCard.querySelector('.action-secondary')?.getAttribute('href'))
+      .toBe('https://github.com/okemwabrian/shop-frontend');
+
+    expect(projectText).toContain('Kazi Connect');
   });
 
   it('renders the CorePoint POS screens and case study', () => {

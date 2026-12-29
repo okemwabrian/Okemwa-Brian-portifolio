@@ -1,210 +1,175 @@
 <section class="projects-container" aria-labelledby="projects-title">
   <header class="projects-heading">
-    <p class="section-kicker">Selected work · 2026</p>
+    <p class="section-kicker">Selected work</p>
     <h2 id="projects-title">Projects</h2>
-    <p class="subtitle">Enterprise systems built around real operational workflows.</p>
+    <p class="subtitle">Enterprise systems and high-concurrency backends built around real operational workflows.</p>
   </header>
 
-  <article class="project-card flagship-card" aria-labelledby="omnifreight-title">
-    <header class="flagship-heading">
-      <div>
-        <p class="project-category">Enterprise Resource Planning <span>/</span> Logistics &amp; FinTech</p>
-        <h3 id="omnifreight-title">OmniFreight ERP <span>Multi-Modal Freight Logistics &amp; Fleet State Machine</span></h3>
-      </div>
-      <span class="corridor-tag">Mombasa Port <span aria-hidden="true">→</span> Nairobi ICD</span>
-    </header>
-
-    <p class="project-overview">An enterprise-grade, multi-tenant logistics ERP orchestrating real-time cargo consignments, fleet dispatching, checkpoint telemetry, and automated financial accounting across the Mombasa–Nairobi transport corridor. Features role-based sandboxed portals for Clients, Drivers, and Dispatchers with zero data leakage and append-only audit tracking.</p>
-
-    <section class="gallery-section" aria-labelledby="gallery-title">
-      <div class="section-row">
+  @for (project of flagshipProjects; track project.id; let projectIndex = $index) {
+    <article
+      class="project-card flagship-card"
+      [class]="project.cardClass ?? ''"
+      [attr.aria-labelledby]="project.id + '-title'"
+    >
+      <header class="flagship-heading">
         <div>
-          <p class="section-kicker">Inside the platform</p>
-          <h4 id="gallery-title">Product screens</h4>
+          <p class="project-category">{{ project.category }} <span>/</span> {{ project.categoryDetail }}</p>
+          <h3 [id]="project.id + '-title'">{{ project.title }} <span>{{ project.subtitle }}</span></h3>
         </div>
-        <span class="gallery-count">04 screens</span>
-      </div>
+        <span class="corridor-tag">{{ project.badge }}</span>
+      </header>
 
-      <div class="screenshot-gallery">
-        @for (screenshot of screenshots; track screenshot.src; let index = $index) {
-          <figure class="screenshot-item">
-            <button class="screenshot-open" type="button" (click)="openScreenshot(screenshot)" [attr.aria-label]="'Expand screenshot: ' + screenshot.caption">
-              @if (unavailableScreenshots().has(screenshot.thumbnailSrc)) {
-                <span class="screenshot-placeholder" aria-hidden="true">
-                  <span class="placeholder-mark">{{ screenshot.brand }}</span>
-                  <span>Screenshot asset pending</span>
-                </span>
-              } @else {
-                <img
-                  [ngSrc]="screenshot.thumbnailSrc"
-                  [alt]="screenshot.alt"
-                  [width]="screenshot.width"
-                  [height]="screenshot.height"
-                  [priority]="index === 0"
-                  (error)="markScreenshotUnavailable(screenshot.thumbnailSrc)"
-                >
-              }
-              <span class="expand-hint" aria-hidden="true">Expand <span>↗</span></span>
-            </button>
-            <figcaption>{{ screenshot.caption }}</figcaption>
-          </figure>
-        }
-      </div>
-    </section>
+      <p class="project-overview">{{ project.summary }}</p>
 
-    <section class="project-details" aria-label="Engineering details">
-      <div class="detail-column">
-        <p class="section-kicker">Technology</p>
-        <h4>Built for operations</h4>
-        <dl class="stack-list">
-          <div><dt>Backend &amp; architecture</dt><dd>Python · Django · PostgreSQL · Whitenoise · Transactional state machines</dd></div>
-          <div><dt>Frontend &amp; interface</dt><dd>Django Templates · HTMX · Tailwind CSS · Responsive design</dd></div>
-          <div><dt>Security &amp; delivery</dt><dd>Custom RBAC · Double-entry general ledger · Docker · Vercel/PaaS ready</dd></div>
-        </dl>
-      </div>
-
-      <div class="detail-column feature-column">
-        <p class="section-kicker">Engineering highlights</p>
-        <h4>One connected control room</h4>
-        <ol class="feature-list">
-          <li><strong>Multi-tenant access control</strong><span>Sandboxed Client, Driver, Dispatcher, and System Administrator portals; sign in with a username or generated OF-XXXXXX account ID.</span></li>
-          <li><strong>Deterministic shipment lifecycle</strong><span>Pending Review → Confirmed → Assigned → In-Transit → Delivered. Drivers can record active trip logs but cannot authorize delivery sign-off.</span></li>
-          <li><strong>Automated double-entry ledger</strong><span>Quote approval creates a pro-forma invoice; delivery confirmation creates the final invoice and balanced Accounts Receivable / Freight Revenue entries.</span></li>
-          <li><strong>Live telemetry and documents</strong><span>HTMX tracking updates without page reloads, with generated bills of lading, waybills, and delivery notes.</span></li>
-          <li><strong>Append-only audit trail</strong><span>Printable records capture operational actions, tariff changes, and driver assignments.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="architecture-section" id="omnifreight-architecture" aria-labelledby="architecture-title">
-      <div class="architecture-copy">
-        <p class="section-kicker">Live system architecture / case study</p>
-        <h4 id="architecture-title">From quote to balanced books</h4>
-        <p>Each transition is authorized, recorded, and linked to the financial event it creates. The same shipment record drives operations, customer tracking, documents, and the ledger.</p>
-      </div>
-      <ol class="flow-list" aria-label="OmniFreight system flow">
-        <li><span>01</span><strong>Quote &amp; review</strong><small>Tariff · pro-forma invoice</small></li>
-        <li><span>02</span><strong>Confirm &amp; assign</strong><small>Dispatcher · vehicle · driver</small></li>
-        <li><span>03</span><strong>Track &amp; deliver</strong><small>Checkpoints · delivery evidence</small></li>
-        <li><span>04</span><strong>Invoice &amp; audit</strong><small>Balanced ledger · immutable trail</small></li>
-      </ol>
-    </section>
-
-    <footer class="project-actions">
-      <a class="action-primary" href="https://github.com/okemwabrian/OminiFreiegt_erp.git" target="_blank" rel="noopener noreferrer">View GitHub Code <span aria-hidden="true">↗</span></a>
-      <a class="action-secondary" href="#omnifreight-architecture">Live System Architecture / Case Study <span aria-hidden="true">↓</span></a>
-    </footer>
-  </article>
-
-  <article class="project-card flagship-card pos-card" aria-labelledby="corepoint-title">
-    <header class="flagship-heading">
-      <div>
-        <p class="project-category">Retail operations <span>/</span> Point of sale &amp; inventory</p>
-        <h3 id="corepoint-title">CorePoint POS <span>Retail Checkout, Inventory &amp; Sales Management</span></h3>
-      </div>
-      <span class="corridor-tag">Point of sale <span aria-hidden="true">/</span> Operations</span>
-    </header>
-
-    <p class="project-overview">A role-protected retail operations platform connecting product inventory, customer records, and point-of-sale checkout. Atomic sale transactions keep checkout and stock changes together, while reporting gives operators a clear view of revenue, expenses, and profit.</p>
-
-    <section class="gallery-section" aria-labelledby="pos-gallery-title">
-      <div class="section-row">
-        <div>
-          <p class="section-kicker">Inside the platform</p>
-          <h4 id="pos-gallery-title">Product screens</h4>
+      <section class="gallery-section" [attr.aria-labelledby]="project.id + '-gallery-title'">
+        <div class="section-row">
+          <div>
+            <p class="section-kicker">Inside the platform</p>
+            <h4 [id]="project.id + '-gallery-title'">Product screens</h4>
+          </div>
+          <span class="gallery-count">{{ project.galleryCountLabel }}</span>
         </div>
-        <span class="gallery-count">04 screens</span>
-      </div>
 
-      <div class="screenshot-gallery">
-        @for (screenshot of posScreenshots; track screenshot.src; let index = $index) {
-          <figure class="screenshot-item">
-            <button class="screenshot-open" type="button" (click)="openScreenshot(screenshot)" [attr.aria-label]="'Expand screenshot: ' + screenshot.caption">
-              @if (unavailableScreenshots().has(screenshot.thumbnailSrc)) {
-                <span class="screenshot-placeholder" aria-hidden="true">
-                  <span class="placeholder-mark">{{ screenshot.brand }}</span>
-                  <span>Screenshot asset pending</span>
-                </span>
-              } @else {
-                <img
-                  [ngSrc]="screenshot.thumbnailSrc"
-                  [alt]="screenshot.alt"
-                  [width]="screenshot.width"
-                  [height]="screenshot.height"
-                  [priority]="index === 0"
-                  (error)="markScreenshotUnavailable(screenshot.thumbnailSrc)"
-                >
-              }
-              <span class="expand-hint" aria-hidden="true">Expand <span>↗</span></span>
-            </button>
-            <figcaption>{{ screenshot.caption }}</figcaption>
-          </figure>
-        }
-      </div>
-    </section>
+        <div class="screenshot-gallery">
+          @for (screenshot of project.screenshots; track screenshot.src; let index = $index) {
+            <figure class="screenshot-item">
+              <button
+                class="screenshot-open"
+                type="button"
+                (click)="openScreenshot(screenshot)"
+                [attr.aria-label]="'Expand screenshot: ' + screenshot.caption"
+              >
+                @if (unavailableScreenshots().has(screenshot.thumbnailSrc)) {
+                  <span class="screenshot-placeholder" aria-hidden="true">
+                    <span class="placeholder-mark">{{ screenshot.brand }}</span>
+                    <span>Screenshot asset pending</span>
+                  </span>
+                } @else {
+                  <img
+                    [ngSrc]="screenshot.thumbnailSrc"
+                    [alt]="screenshot.alt"
+                    [width]="screenshot.width"
+                    [height]="screenshot.height"
+                    [priority]="projectIndex === 0 && index === 0"
+                    (error)="markScreenshotUnavailable(screenshot.thumbnailSrc)"
+                  >
+                }
+                <span class="expand-hint" aria-hidden="true">Expand <span>↗</span></span>
+              </button>
+              <figcaption>{{ screenshot.caption }}</figcaption>
+            </figure>
+          }
+        </div>
+      </section>
 
-    <section class="project-details" aria-label="CorePoint POS engineering details">
-      <div class="detail-column">
-        <p class="section-kicker">Technology</p>
-        <h4>Built for the shop floor</h4>
-        <dl class="stack-list">
-          <div><dt>Backend &amp; architecture</dt><dd>Python · Django · Backend API</dd></div>
-          <div><dt>Frontend &amp; interface</dt><dd>Custom frontend · Bootstrap 5 · Responsive workflows</dd></div>
-          <div><dt>Security &amp; transactions</dt><dd>Role-protected access · Atomic sales transactions</dd></div>
-        </dl>
-      </div>
+      <section class="project-details" [attr.aria-label]="project.title + ' engineering details'">
+        <div class="detail-column">
+          <p class="section-kicker">Technology</p>
+          <h4>{{ project.techTitle }}</h4>
+          <dl class="stack-list">
+            @for (group of project.techStack; track group.label) {
+              <div>
+                <dt>{{ group.label }}</dt>
+                <dd>{{ group.items }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
 
-      <div class="detail-column feature-column">
-        <p class="section-kicker">Engineering highlights</p>
-        <h4>From product to completed sale</h4>
-        <ol class="feature-list">
-          <li><strong>Inventory control</strong><span>Manage a product catalog, monitor stock levels, and restock items from the inventory workspace.</span></li>
-          <li><strong>Fast checkout</strong><span>Build a cart from product categories and manage payment type, customer, price type, and discounts at the POS terminal.</span></li>
-          <li><strong>Consistent sales</strong><span>Role-protected workflows and atomic transactions keep sale processing reliable.</span></li>
-          <li><strong>Business visibility</strong><span>Review revenue, expenses, profit, and sales records through the dashboard and report views.</span></li>
-          <li><strong>Operational records</strong><span>Keep customer and sales management connected to day-to-day retail activity.</span></li>
+        <div class="detail-column feature-column">
+          <p class="section-kicker">Engineering highlights</p>
+          <h4>{{ project.highlightsTitle }}</h4>
+          <ol class="feature-list">
+            @for (highlight of project.highlights; track highlight.title) {
+              <li>
+                <strong>{{ highlight.title }}</strong>
+                <span>{{ highlight.description }}</span>
+              </li>
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section class="architecture-section" [id]="project.workflowId" [attr.aria-labelledby]="project.id + '-flow-title'">
+        <div class="architecture-copy">
+          <p class="section-kicker">{{ project.workflowKicker }}</p>
+          <h4 [id]="project.id + '-flow-title'">{{ project.workflowTitle }}</h4>
+          <p>{{ project.workflowSummary }}</p>
+        </div>
+        <ol class="flow-list" [attr.aria-label]="project.title + ' workflow'">
+          @for (step of project.workflowSteps; track step.step) {
+            <li>
+              <span>{{ step.step }}</span>
+              <strong>{{ step.title }}</strong>
+              <small>{{ step.detail }}</small>
+            </li>
+          }
         </ol>
-      </div>
-    </section>
+      </section>
 
-    <section class="architecture-section" id="corepoint-pos-flow" aria-labelledby="pos-flow-title">
-      <div class="architecture-copy">
-        <p class="section-kicker">Retail workflow / case study</p>
-        <h4 id="pos-flow-title">A connected point-of-sale workflow</h4>
-        <p>Inventory, checkout, customer details, and sales reporting work together to support the full retail transaction.</p>
-      </div>
-      <ol class="flow-list" aria-label="CorePoint POS workflow">
-        <li><span>01</span><strong>Manage stock</strong><small>Catalog · stock levels</small></li>
-        <li><span>02</span><strong>Build a cart</strong><small>Products · customer · pricing</small></li>
-        <li><span>03</span><strong>Complete sale</strong><small>Payment · atomic transaction</small></li>
-        <li><span>04</span><strong>Review results</strong><small>Dashboard · reports</small></li>
-      </ol>
-    </section>
-
-    <footer class="project-actions">
-      <a class="action-primary" href="https://github.com/okemwabrian/pos-backend-api.git" target="_blank" rel="noopener noreferrer">View GitHub Code <span aria-hidden="true">↗</span></a>
-      <a class="action-secondary" href="#corepoint-pos-flow">Retail Workflow / Case Study <span aria-hidden="true">↓</span></a>
-    </footer>
-  </article>
+      <footer class="project-actions">
+        <a class="action-primary" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
+          {{ project.githubLabel }} <span aria-hidden="true">↗</span>
+        </a>
+        @if (project.secondaryGithubUrl && project.secondaryGithubLabel) {
+          <a class="action-secondary" [href]="project.secondaryGithubUrl" target="_blank" rel="noopener noreferrer">
+            {{ project.secondaryGithubLabel }} <span aria-hidden="true">↗</span>
+          </a>
+        }
+        @if (project.liveUrl) {
+          <a class="action-secondary" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">
+            {{ project.liveLabel ?? 'Live Demo' }} <span aria-hidden="true">↗</span>
+          </a>
+        }
+        <a class="action-secondary" [href]="'#' + project.workflowId">
+          {{ project.workflowKicker }} <span aria-hidden="true">↓</span>
+        </a>
+      </footer>
+    </article>
+  }
 
   <div class="project-grid" aria-label="Other projects">
-    <article class="project-card project-card-content">
-      <p class="project-category">Mobile platform</p>
-      <h3>Kazi Connect</h3>
-      <p>A cross-platform application bridging domestic workers and employers, with a secure Firebase backend and role-based routing.</p>
-      <div class="tech-stack"><span>Flutter</span><span>Dart</span><span>Firebase</span></div>
-      <a href="https://github.com/okemwabrian/Kazi_connect.git" class="btn-link" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a>
-    </article>
+    @for (project of standardProjects; track project.id) {
+      <article class="project-card project-card-content">
+        <p class="project-category">{{ project.category }}</p>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.summary }}</p>
+        <div class="tech-stack">
+          @for (tech of project.techStack; track tech) {
+            <span>{{ tech }}</span>
+          }
+        </div>
+        <a [href]="project.githubUrl" class="btn-link" target="_blank" rel="noopener noreferrer">
+          {{ project.linkLabel }} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    }
   </div>
 
-  <dialog #screenshotDialog class="screenshot-dialog" (cancel)="closeScreenshot()" (close)="onScreenshotDialogClose()" (click)="closeScreenshotOnBackdrop($event)">
+  <dialog
+    #screenshotDialog
+    class="screenshot-dialog"
+    (cancel)="closeScreenshot()"
+    (close)="onScreenshotDialogClose()"
+    (click)="closeScreenshotOnBackdrop($event)"
+  >
     <button class="dialog-close" type="button" aria-label="Close expanded screenshot" (click)="closeScreenshot()">×</button>
     @if (activeScreenshot(); as screenshot) {
       <figure>
         @if (unavailableScreenshots().has(screenshot.src)) {
-          <div class="screenshot-placeholder dialog-placeholder"><span class="placeholder-mark">{{ screenshot.brand }}</span><span>Screenshot asset pending</span></div>
+          <div class="screenshot-placeholder dialog-placeholder">
+            <span class="placeholder-mark">{{ screenshot.brand }}</span>
+            <span>Screenshot asset pending</span>
+          </div>
         } @else {
-          <img [ngSrc]="screenshot.src" [alt]="screenshot.alt" [width]="screenshot.width" [height]="screenshot.height" priority (error)="markScreenshotUnavailable(screenshot.src)">
+          <img
+            [ngSrc]="screenshot.src"
+            [alt]="screenshot.alt"
+            [width]="screenshot.width"
+            [height]="screenshot.height"
+            priority
+            (error)="markScreenshotUnavailable(screenshot.src)"
+          >
         }
         <figcaption>{{ screenshot.caption }}</figcaption>
       </figure>
